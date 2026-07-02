@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aethera | Intelligent AI Support Chatbot</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar for Logs/Settings -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-logo">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <h2>Aethera AI</h2>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3>System Status</h3>
+                <div class="status-indicator">
+                    <span class="status-dot online"></span>
+                    <span class="status-text">NLP Engines Ready</span>
+                </div>
+                <div class="engine-badge-container">
+                    <span class="engine-badge"><i class="fa-solid fa-brain"></i> NLTK</span>
+                    <span class="engine-badge"><i class="fa-solid fa-cube"></i> Transformers</span>
+                    <span class="engine-badge"><i class="fa-solid fa-database"></i> SQLite</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section info-section">
+                <h3>About Aethera</h3>
+                <p>An intelligent customer support agent leveraging Natural Language Processing for semantic search and neural question extraction.</p>
+                <div class="info-item">
+                    <i class="fa-solid fa-check"></i>
+                    <span>Lemmatized matching</span>
+                </div>
+                <div class="info-item">
+                    <i class="fa-solid fa-check"></i>
+                    <span>Transformers Context QA</span>
+                </div>
+                <div class="info-item">
+                    <i class="fa-solid fa-check"></i>
+                    <span>SQLite Interaction Log</span>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <button class="btn btn-secondary" onclick="clearChat()">
+                    <i class="fa-solid fa-trash-can"></i> Clear Screen
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-wrapper">
+            <header class="chat-header">
+                <div class="active-agent-info">
+                    <div class="avatar">AI</div>
+                    <div>
+                        <h3>Customer Support & FAQ Agent</h3>
+                        <p class="subtitle">Powered by DistilBERT & NLTK</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <span class="connection-pill"><i class="fa-solid fa-wifi"></i> Connected</span>
+                </div>
+            </header>
+
+            <div class="chat-box" id="chat-box">
+                <div class="welcome-card">
+                    <i class="fa-solid fa-comments welcome-icon"></i>
+                    <h2>Welcome to Aethera Support</h2>
+                    <p>Ask me frequently asked questions, greet me, or ask general queries. If the answers aren't in the FAQ repository, I'll consult Wikipedia and extract the answer using Hugging Face QA Models.</p>
+                    <div class="suggested-queries">
+                        <button class="suggested-btn" onclick="sendSuggested('who created you')">Who created you?</button>
+                        <button class="suggested-btn" onclick="sendSuggested('what is Python language')">What is Python language?</button>
+                        <button class="suggested-btn" onclick="sendSuggested('what services do you offer')">What services do you offer?</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="typing-indicator-container" id="typing-indicator">
+                <div class="typing-bubble">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+                <span class="typing-text">Aethera is thinking...</span>
+            </div>
+
+            <div class="chat-input-area">
+                <div class="input-container">
+                    <input type="text" id="user-input" placeholder="Ask a support question or search topic..." autocomplete="off" onkeydown="if(event.key === 'Enter') sendMessage()">
+                    <button class="send-btn" id="send-button" onclick="sendMessage()">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

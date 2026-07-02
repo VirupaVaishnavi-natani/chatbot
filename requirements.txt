@@ -1,0 +1,5 @@
+flask
+wikipedia-api
+transformers
+torch
+nltk
